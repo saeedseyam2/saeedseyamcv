@@ -1,0 +1,460 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script>```html
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سعيد محمود سعيد عبده - سيرة ذاتية</title>
+    <meta name="description" content="سيرة ذاتية لسعيد محمود سعيد عبده، صحفي وكاتب مصري بخبرة تزيد عن 17 عامًا في إدارة غرف الأخبار وإنتاج المحتوى الرقمي.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "سعيد محمود سعيد عبده",
+      "jobTitle": "صحفي وكاتب",
+      "email": "saeedseyam2@gmail.com",
+      "telephone": ["01149463030", "01225884498"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "الجيزة – الهرم – ترسا – شارع 17",
+        "addressCountry": "مصر"
+      },
+      "url": "https://linkedin.com/in/SaeedSeaym"
+    }
+    </script>
+    <style>
+        :root {
+            --primary: #007bff;
+            --secondary: #6c757d;
+            --bg: #ffffff;
+            --text: #333333;
+            --accent: #ffc107;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, #0056b3 100%);
+        }
+        .dark {
+            --bg: #1e1e1e;
+            --text: #f0f0f0;
+            --shadow: rgba(255, 255, 255, 0.1);
+            --gradient: linear-gradient(135deg, #004085 0%, #002752 100%);
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            direction: rtl;
+            scroll-behavior: smooth;
+        }
+        header {
+            background: var(--gradient);
+            color: #fff;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 8px var(--shadow);
+            animation: headerAnim 2s ease-in-out;
+        }
+        @keyframes headerAnim {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            box-shadow: 0 2px 4px var(--shadow);
+            padding: 1rem;
+            z-index: 1000;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav li {
+            margin: 0 1rem;
+        }
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--primary);
+        }
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            section { transition: none; }
+            @keyframes headerAnim { to { opacity: 1; transform: translateY(0); } }
+        }
+        .timeline {
+            list-style: none;
+            padding: 0;
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--secondary);
+            right: 20px;
+        }
+        .timeline li {
+            margin-bottom: 2rem;
+            position: relative;
+            padding-right: 40px;
+        }
+        .timeline li::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            right: -10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+        @media (min-width: 768px) {
+            .timeline::before { right: 50%; margin-right: -1px; }
+            .timeline li { padding-right: 0; padding: 0 20px; width: 50%; }
+            .timeline li:nth-child(odd) { right: 50%; text-align: left; direction: ltr; }
+            .timeline li:nth-child(even) { right: 0; }
+            .timeline li:nth-child(odd)::before { left: -10px; }
+            .timeline li:nth-child(even)::before { right: -10px; }
+        }
+        .skills-grid, .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .skill-card, .interest-card {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+            transition: transform 0.3s;
+        }
+        .skill-card:hover, .interest-card:hover {
+            transform: scale(1.05);
+        }
+        .progress {
+            background: var(--secondary);
+            border-radius: 4px;
+            height: 10px;
+            margin-top: 0.5rem;
+        }
+        .progress-bar {
+            background: var(--primary);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s;
+        }
+        .contact-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary);
+            transition: fill 0.3s;
+        }
+        a:hover svg { fill: var(--accent); }
+        button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin: 0.5rem;
+        }
+        button:hover { background: #0056b3; }
+        #to-top {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: none;
+        }
+        #theme-toggle { float: left; }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: var(--gradient);
+            color: #fff;
+        }
+        @media print {
+            body { background: white; color: black; }
+            header, nav, button, footer { display: none; }
+            section { box-shadow: none; page-break-inside: avoid; }
+            a:after { content: " (" attr(href) ")"; }
+            .progress-bar { background: black; }
+        }
+        @media (max-width: 767px) {
+            nav ul { flex-direction: column; }
+            .timeline::before { right: 20px; }
+            .timeline li { width: 100%; padding-right: 40px; text-align: right; direction: rtl; }
+            .timeline li::before { right: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>سعيد محمود سعيد عبده</h1>
+        <p>صحفي وكاتب مصري</p>
+        <p>الجيزة – الهرم – ترسا – شارع 17</p>
+        <p>saeedseyam2@gmail.com | 01149463030 – 01225884498</p>
+        <p>LinkedIn: <a href="https://linkedin.com/in/SaeedSeaym" style="color: #fff;">linkedin.com/in/SaeedSeaym</a></p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#summary">نبذة مختصرة</a></li>
+            <li><a href="#experience">الخبرات العملية</a></li>
+            <li><a href="#education">التعليم والشهادات</a></li>
+            <li><a href="#skills">المهارات</a></li>
+            <li><a href="#projects">المشاريع</a></li>
+            <li><a href="#courses">الدورات والجوائز</a></li>
+            <li><a href="#languages">اللغات</a></li>
+            <li><a href="#contact">وسائل التواصل</a></li>
+            <li><a href="#interests">الاهتمامات</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="summary">
+            <h2>نبذة مختصرة</h2>
+            <p>صحفي وكاتب مصري بخبرة تزيد عن 17 عامًا في أكبر المؤسسات الصحفية المصرية والعربية. متخصص في إدارة غرف الأخبار وإنتاج وإدارة المحتوى الرقمي. عضو الجمعية العمومية لنقابة الصحفيين المصريين.</p>
+            <p>تاريخ الميلاد: 9 فبراير 1981 | الجنسية: مصري | الحالة الاجتماعية: متزوج | الخدمة العسكرية: أديت – ضابط احتياط (انتهت في 1 أبريل 2008)</p>
+        </section>
+        <section id="experience">
+            <h2>الخبرات العملية</h2>
+            <ul class="timeline">
+                <li>
+                    <h3>مدير تحرير – تليجراف مصر (2024 – حتى الآن)</h3>
+                    <p>إدارة غرفة الأخبار والإشراف على فريق التحرير الرقمي وفريق السوشيال ميديا ووضع خطة العمل التحريرية.</p>
+                </li>
+                <li>
+                    <h3>محرر – تطبيق الزبدة الكويتي (2022 – 2024)</h3>
+                    <p>محرر متخصص في تلخيص الأخبار والمحتوى الصحفي في 60 كلمة وإعداد السكربتات وصياغة محتوى متوافق مع النشر الرقمي وSEO.</p>
+                </li>
+                <li>
+                    <h3>كاتب محتوى – موقع الميزان (2020 – 2022)</h3>
+                </li>
+                <li>
+                    <h3>كاتب محتوى – موقع فنور (2019 – 2020)</h3>
+                </li>
+                <li>
+                    <h3>مدير تحرير – جريدة الطريق (2019 – 2022)</h3>
+                    <p>إدارة غرفة الأخبار والإشراف على فريق التحرير الرقمي ووضع خطة العمل التحريرية.</p>
+                </li>
+                <li>
+                    <h3>مدير تحرير – موقع ألوان الوطن (2017 – 2018)</h3>
+                    <p>إدارة غرفة الأخبار والإشراف على فريق التحرير الرقمي ووضع خطة العمل التحريرية.</p>
+                </li>
+                <li>
+                    <h3>مسؤول النشر الإلكتروني – جريدة الوطن (2016)</h3>
+                </li>
+                <li>
+                    <h3>قائم بأعمال مدير تحرير – جريدة الشروق (2015 – 2016)</h3>
+                    <p>إدارة غرفة الأخبار والإشراف على فريق التحرير الرقمي.</p>
+                </li>
+                <li>
+                    <h3>سكرتير تحرير ومدير شيفت – موقع دوت مصر (2014 – 2015)</h3>
+                    <p>إدارة غرفة الأخبار والإشراف على فريق التحرير الرقمي.</p>
+                </li>
+                <li>
+                    <h3>رئيس قسم "م الأخر" – جريدة الوطن (2014)</h3>
+                </li>
+                <li>
+                    <h3>سكرتير تحرير الموقع الإلكتروني – جريدة الوطن (2012 – 2014)</h3>
+                    <p>إدارة غرفة الأخبار والإشراف على فريق التحرير الرقمي.</p>
+                </li>
+                <li>
+                    <h3>مدير تحرير – مجلة كلمتنا (2011 – 2012)</h3>
+                </li>
+                <li>
+                    <h3>سكرتير تحرير – مجلة كلمتنا (2009 – 2011)</h3>
+                </li>
+                <li>
+                    <h3>مسؤول قسم "احكي" – موقع كلمتنا (2010 – 2012)</h3>
+                </li>
+                <li>
+                    <h3>مسؤول باب الأدب – مجلة كلمتنا (2008 – 2009)</h3>
+                </li>
+            </ul>
+        </section>
+        <section id="education">
+            <h2>التعليم والشهادات</h2>
+            <p>ليسانس الحقوق – جامعة القاهرة – 2005</p>
+        </section>
+        <section id="skills">
+            <h2>المهارات</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>إدارة غرف الأخبار والتحرير الصحفي</h3>
+                    <div class="progress"><div class="progress-bar" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>كتابة وإدارة المحتوى الرقمي</h3>
+                    <div class="progress"><div class="progress-bar" style="width: 85%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>التخطيط والتحرير والإشراف التحريري</h3>
+                    <div class="progress"><div class="progress-bar" style="width: 80%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>كتابة التقارير والتحقيقات الصحفية</h3>
+                    <div class="progress"><div class="progress-bar" style="width: 75%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>مهارات الإلقاء والكتابة الأدبية والشعرية</h3>
+                    <div class="progress"><div class="progress-bar" style="width: 70%;"></div></div>
+                </div>
+            </div>
+        </section>
+        <section id="projects">
+            <h2>المشاريع</h2>
+            <p>«طُظ فِش» – ديوان شعر بالعامية المصرية – دار المصري للنشر والتوزيع (2010)</p>
+        </section>
+        <section id="courses">
+            <h2>الدورات والجوائز</h2>
+            <ul>
+                <li>التعامل مع معوقات الانفعالات والسيطرة على الغضب</li>
+                <li>قضايا النشر السب والقذف (جريدة الوطن)</li>
+                <li>الأخطاء اللغوية الشائعة (جريدة الوطن)</li>
+                <li>دليل الإرشادات التحريرية للصحفيين المصريين</li>
+                <li>TV Production – Cairo Media School</li>
+                <li>إدارة غرف الأخبار بالصحف والمواقع الإلكترونية</li>
+                <li>OPEN Media Hub – برعاية الاتحاد الأوروبي</li>
+            </ul>
+            <!-- ملاحظة: البيانات ناقصة هنا --> <!-- for awards -->
+        </section>
+        <section id="languages">
+            <h2>اللغات</h2>
+            <p>العربية – اللغة الأم</p>
+        </section>
+        <section id="contact">
+            <h2>وسائل التواصل</h2>
+            <div class="contact-icons">
+                <a href="mailto:saeedseyam2@gmail.com" aria-label="البريد الإلكتروني">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+                <a href="tel:01149463030" aria-label="الهاتف 1">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                </a>
+                <a href="tel:01225884498" aria-label="الهاتف 2">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                </a>
+                <a href="https://linkedin.com/in/SaeedSeaym" aria-label="لينكدإن">
+                    <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+            </div>
+        </section>
+        <section id="interests">
+            <h2>الاهتمامات</h2>
+            <div class="interests-grid">
+                <div class="interest-card">الشعر والزجل</div>
+                <div class="interest-card">القصة القصيرة</div>
+                <div class="interest-card">التمثيل والإخراج المسرحي</div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 سعيد محمود سعيد عبده</p>
+    </footer>
+    <button id="print" onclick="window.print()">طباعة</button>
+    <a href="Saeed Mahmoud CV AR.docx.pdf" download><button id="download">تحميل السيرة الأصلية</button></a>
+    <button id="to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">عودة للأعلى</button>
+    <button id="theme-toggle">تبديل الثيم</button>
+    <script>
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(section => observer.observe(section));
+
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+        });
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark');
+        }
+
+        const toTop = document.getElementById('to-top');
+        window.addEventListener('scroll', () => {
+            toTop.style.display = window.scrollY > 100 ? 'block' : 'none';
+        });
+    </script>
+</html>
+```
